@@ -24,9 +24,9 @@
     },
     {
       "day": "Wed",
-      "time": "8:30 pm - 2:00 am",
+      "time": "Off",
       "tag": "PLAYING FORTNITE & COUNTDOWN GTA 6",
-      "off": false
+      "off": true
     },
     {
       "day": "Thu",
