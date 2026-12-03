@@ -1,7 +1,4 @@
 // Content lives in site-data.json (edited from admin.html). The HTML holds fallback values.
-const DEFAULT_GTA_TARGET = '2026-11-19T00:00:00';
-let gtaTarget = new Date(DEFAULT_GTA_TARGET);
-
 async function loadSiteData() {
   try {
     const res = await fetch('site-data.json', { cache: 'no-store' });
@@ -101,18 +98,6 @@ function applySiteData(data) {
   renderChallenges(data.challenges);
   setText('challengeNote', data.challengeNote);
   renderGear(data.gear);
-
-  const release = data.gta6 && data.gta6.releaseDate;
-  if (release) {
-    const date = new Date(`${release}T00:00:00`);
-    if (!Number.isNaN(date.getTime())) {
-      gtaTarget = date;
-      const label = document.getElementById('cd-target-label');
-      if (label) {
-        label.textContent = `Counting down to ${date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
-      }
-    }
-  }
 }
 
 function initSite() {
@@ -141,7 +126,7 @@ function initSite() {
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // 3D tilt on hover for cards
-  const tiltEls = document.querySelectorAll('.gear-item, .clip-card, .support-card, .fact, .day, .countdown-glass');
+  const tiltEls = document.querySelectorAll('.gear-item, .clip-card, .support-card, .fact, .day, .gta-frame');
   tiltEls.forEach((el) => {
     el.addEventListener('mousemove', (e) => {
       const rect = el.getBoundingClientRect();
@@ -185,28 +170,6 @@ function initSite() {
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-  // GTA VI release countdown
-  const cdDays = document.getElementById('cd-days');
-  function updateGtaCountdown() {
-    if (!cdDays) return;
-    const diff = gtaTarget - new Date();
-    const label = document.getElementById('cd-target-label');
-    if (diff <= 0) {
-      ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach((id) => {
-        document.getElementById(id).textContent = '00';
-      });
-      if (label) label.textContent = 'GTA VI is out now!';
-      return;
-    }
-    const pad = (n) => String(n).padStart(2, '0');
-    document.getElementById('cd-days').textContent = pad(Math.floor(diff / 86400000));
-    document.getElementById('cd-hours').textContent = pad(Math.floor(diff / 3600000) % 24);
-    document.getElementById('cd-mins').textContent = pad(Math.floor(diff / 60000) % 60);
-    document.getElementById('cd-secs').textContent = pad(Math.floor(diff / 1000) % 60);
-  }
-  updateGtaCountdown();
-  setInterval(updateGtaCountdown, 1000);
 }
 
 loadSiteData().then((data) => {

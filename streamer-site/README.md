@@ -1,14 +1,14 @@
 # Framekeeper — streamer site
 
 A custom, static one-page site for Framekeeper as a game streamer: hero,
-GTA VI countdown, about, weekly schedule, clips, challenges, setup/gear,
+GTA VI image, about, weekly schedule, clips, challenges, setup/gear,
 support, and contact/socials. Dark background with neon green accents.
 
 ```
 streamer-site/
 ├─ index.html       ← page structure and fallback content
 ├─ styles.css       ← theme, layout, responsive rules
-├─ script.js        ← renders site-data.json, nav, tilt/reveal effects, countdown
+├─ script.js        ← renders site-data.json, nav, tilt/reveal effects
 ├─ site-data.json   ← the content you edit most (followers, schedule, clips…)
 ├─ admin.html       ← phone-friendly editor that publishes site-data.json
 └─ devserver.ps1    ← tiny local preview server (no Node/Python needed)
@@ -21,8 +21,7 @@ for one-tap access). It edits `site-data.json` and commits it to GitHub; Render
 redeploys the site automatically, usually within a minute or two.
 
 What you can edit there: currently playing, followers, streams, main games,
-streaming since, the weekly schedule (times, labels, rest days), the GTA VI
-release date, clips (paste a YouTube Shorts link), the stream challenges
+streaming since, the weekly schedule (times, labels, rest days), clips (paste a YouTube Shorts link), the stream challenges
 (add, edit, remove), and the gear list.
 
 **One-time setup — create a GitHub token for your phone**

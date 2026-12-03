@@ -131,12 +131,6 @@
     </section>
 
     <section class="card">
-      <h2>GTA VI countdown</h2>
-      <label for="releaseDate">Release date</label>
-      <input type="date" id="releaseDate">
-    </section>
-
-    <section class="card">
       <h2>Clips &amp; highlights</h2>
       <p class="hint">Paste a YouTube Shorts / video link (or the video ID).</p>
       <div id="clips"></div>
@@ -377,7 +371,6 @@ function fillForm(d) {
   $('streams').value = (d.stats && d.stats.streams) || '';
   $('mainGames').value = (d.facts && d.facts.mainGames) || '';
   $('streamingSince').value = (d.facts && d.facts.streamingSince) || '';
-  $('releaseDate').value = (d.gta6 && d.gta6.releaseDate) || '';
   renderSchedule(d.schedule || []);
   renderClips(d.clips || []);
   $('challengeNote').value = d.challengeNote || '';
@@ -455,7 +448,6 @@ function collectForm() {
       },
       facts: { mainGames: $('mainGames').value.trim(), streamingSince: $('streamingSince').value.trim() },
       schedule,
-      gta6: { releaseDate: $('releaseDate').value },
       clips,
       challengeNote: $('challengeNote').value.trim(),
       challenges,
@@ -474,7 +466,6 @@ async function publish() {
   const { result, badClips } = collectForm();
   if (badClips.length) { setStatus(`Clip ${badClips.join(', ')}: couldn’t find a video ID in that link.`, 'err'); return; }
   if (!result.stats.followers) { setStatus('TikTok followers can’t be empty.', 'err'); return; }
-  if (!result.gta6.releaseDate) { setStatus('Pick a GTA VI release date.', 'err'); return; }
 
   const button = $('publish');
   button.disabled = true;
