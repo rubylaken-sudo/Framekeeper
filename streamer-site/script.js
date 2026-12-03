@@ -100,7 +100,65 @@ function applySiteData(data) {
   renderGear(data.gear);
 }
 
+function initSlideshow(root) {
+  const slides = Array.from(root.querySelectorAll('.slide'));
+  const stage = root.querySelector('.slides');
+  const dotsHost = root.querySelector('.slide-dots');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let timer = null;
+  let hovering = false;
+  let keyboardFocus = false;
+  let swipeStart = null;
+
+  const dots = slides.map((_, i) => {
+    const dot = make('button', 'slide-dot');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Show image ${i + 1} of ${slides.length}`);
+    dot.addEventListener('click', () => show(i));
+    dotsHost.append(dot);
+    return dot;
+  });
+
+  function restart() {
+    clearInterval(timer);
+    if (!reduceMotion && !hovering && !keyboardFocus) timer = setInterval(() => show(index + 1), 5000);
+  }
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === index);
+      slide.setAttribute('aria-hidden', String(i !== index));
+    });
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+    restart();
+  }
+
+  root.querySelector('.prev').addEventListener('click', () => show(index - 1));
+  root.querySelector('.next').addEventListener('click', () => show(index + 1));
+
+  // Only a real mouse pauses on hover; touch would otherwise toggle it on every tap
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; restart(); } });
+  root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; restart(); } });
+  root.addEventListener('focusin', (e) => { keyboardFocus = e.target.matches(':focus-visible'); restart(); });
+  root.addEventListener('focusout', () => { keyboardFocus = false; restart(); });
+
+  stage.addEventListener('pointerdown', (e) => { swipeStart = e.clientX; });
+  stage.addEventListener('pointerup', (e) => {
+    if (swipeStart === null) return;
+    const distance = e.clientX - swipeStart;
+    swipeStart = null;
+    if (Math.abs(distance) > 40) show(distance < 0 ? index + 1 : index - 1);
+  });
+  stage.addEventListener('pointercancel', () => { swipeStart = null; });
+
+  show(0);
+}
+
 function initSite() {
+  document.querySelectorAll('.slideshow').forEach(initSlideshow);
+
   // Mobile nav toggle
   const navToggle = document.getElementById('nav-toggle');
   navToggle.addEventListener('click', () => {

@@ -1,7 +1,7 @@
 # Framekeeper — streamer site
 
 A custom, static one-page site for Framekeeper as a game streamer: hero,
-GTA VI image, about, weekly schedule, clips, challenges, setup/gear,
+GTA VI slideshow, about, weekly schedule, clips, challenges, setup/gear,
 support, and contact/socials. Dark background with neon green accents.
 
 ```
